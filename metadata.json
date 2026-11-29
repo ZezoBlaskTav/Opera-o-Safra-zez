@@ -1,0 +1,6 @@
+{
+  "name": "SafraGest",
+  "description": "Plataforma de gestão agrícola para mapas de aplicação de insumos, movimentação de maquinário, produtividade no campo e controle de estoque em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

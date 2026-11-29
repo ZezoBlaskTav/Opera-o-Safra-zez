@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "AccessRequest": {
+      "title": "AccessRequest",
+      "description": "Solicitação de acesso e perfil de permissão do usuário no OperaçãoSafra",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID do usuário",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "E-mail verificado do usuário",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Nome completo informado no cadastro",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "requestedRole": {
+          "type": "string",
+          "description": "Função solicitada na propriedade",
+          "enum": [
+            "Gestor",
+            "Engenheiro Agrônomo",
+            "Operador de Máquinas",
+            "Almoxarife",
+            "Consultor"
+          ]
+        },
+        "approvedRole": {
+          "type": "string",
+          "description": "Função efetivamente atribuída pelo gestor",
+          "enum": [
+            "Pendente",
+            "Gestor",
+            "Engenheiro Agrônomo",
+            "Operador de Máquinas",
+            "Almoxarife",
+            "Consultor"
+          ]
+        },
+        "phone": {
+          "type": "string",
+          "description": "Telefone ou WhatsApp de contato",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "justification": {
+          "type": "string",
+          "description": "Área de atuação ou observação do solicitante",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado da análise pelo gestor",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "rejectionReason": {
+          "type": "string",
+          "description": "Motivo opcional informado em caso de recusa",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "reviewedBy": {
+          "type": "string",
+          "description": "E-mail do gestor que revisou a solicitação",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data/hora da revisão pelo gestor"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data/hora de criação do cadastro"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data/hora da última atualização"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "requestedRole",
+        "approvedRole",
+        "phone",
+        "justification",
+        "status",
+        "rejectionReason",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FarmWorkspace": {
+      "title": "FarmWorkspace",
+      "description": "Estado operacional compartilhado da fazenda para persistência em nuvem (talhões, estoque, frota, aplicações, colheitas, fornecedores e ordens de compra)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador fixo do workspace da propriedade",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "farmName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "season": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "lastUpdated": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "plots": { "type": "array" },
+        "inventory": { "type": "array" },
+        "machines": { "type": "array" },
+        "movements": { "type": "array" },
+        "applications": { "type": "array" },
+        "harvests": { "type": "array" },
+        "notifications": { "type": "array" },
+        "suppliers": { "type": "array" },
+        "purchaseOrders": { "type": "array" },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "farmName",
+        "season",
+        "lastUpdated",
+        "plots",
+        "inventory",
+        "machines",
+        "movements",
+        "applications",
+        "harvests",
+        "notifications",
+        "suppliers",
+        "purchaseOrders",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/accessRequests/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AccessRequest"
+      },
+      "description": "Cadastros e aprovações de acesso de usuários"
+    },
+    "/farmState/{workspaceId}": {
+      "schema": {
+        "$ref": "#/entities/FarmWorkspace"
+      },
+      "description": "Estado operacional da fazenda acessível apenas a usuários aprovados e ao gestor"
+    }
+  }
+}
